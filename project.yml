@@ -1,0 +1,28 @@
+name: TimeApp
+targets:
+  TimeApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources: [TimeApp, Shared]
+    info:
+      path: TimeApp/Info.plist
+      properties:
+        NSSupportsLiveActivities: true
+        UILaunchScreen: {}
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.timeapp
+    dependencies:
+      - target: TimeWidget
+  TimeWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources: [TimeWidget, Shared]
+    info:
+      path: TimeWidget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.timeapp.widget
