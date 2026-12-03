@@ -1,0 +1,19 @@
+name: build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: |
+          xcodebuild -project TimeApp.xcodeproj -scheme TimeApp \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/TimeApp.app Payload/
+          zip -r TimeApp.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TimeApp
+          path: TimeApp.ipa
